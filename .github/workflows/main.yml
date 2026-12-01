@@ -109,7 +109,7 @@ jobs:
           if [ -n "$CUSTOM_CONFIG" ]; then args+=(--custom-config "$CUSTOM_CONFIG"); fi
           if [ "$FORCE" != true ]; then args+=(--if-needed); fi
           python generate_all.py "${args[@]}"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: github.event_name == 'pull_request' || inputs.verify_browser
         with:
           node-version: '22'
@@ -124,14 +124,14 @@ jobs:
           node run.mjs
       - name: Upload browser evidence
         if: always() && (github.event_name == 'pull_request' || inputs.verify_browser)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-consumer-evidence
           path: tests/e2e/artifacts/
           retention-days: 3
       - name: Upload candidate feeds for review
         if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && steps.work.outputs.run == 'true')
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lunar-calendar-candidates
           path: |
